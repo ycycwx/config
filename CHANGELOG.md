@@ -1,3 +1,9 @@
+# [2.5.0](https://github.com/ycycwx/config/compare/v2.4.3...v2.5.0) (2026-12-23)
+
+### Features
+
+* add oxfmt and oxlint presets ([eaa4012](https://github.com/ycycwx/config/commit/eaa401232084e01b81ab5a41158db275f55606cb))
+
 ## [2.4.3](https://github.com/ycycwx/config/compare/v2.4.2...v2.4.3) (2026-11-22)
 
 
