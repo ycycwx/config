@@ -1,31 +1,31 @@
 name: Install
 
 runs:
-  using: composite
-  steps:
-    - name: Checkout
-      uses: actions/checkout@v7
-      with:
-        fetch-depth: 0
-    - name: Setup pnpm
-      uses: pnpm/action-setup@v6
-    - name: Setup Node.js
-      uses: actions/setup-node@v7
-      with:
-        node-version: 24
-    - name: Cache pnpm modules
-      uses: actions/cache@v6
-      with:
-        path: ~/.pnpm-store
-        key: ${{ runner.os }}-${{ hashFiles('**/pnpm-lock.yaml') }}
-        restore-keys: |
-          ${{ runner.os }}-
-    - name: Setup PNPM
-      uses: pnpm/action-setup@v6.1.1
-      with:
-        run_install: |
-          - recursive: true
-            args: [--frozen-lockfile, --strict-peer-dependencies, --ignore-scripts]
-    - name: Build
-      shell: bash
-      run: pnpm run build
+    using: composite
+    steps:
+        - name: Checkout
+          uses: actions/checkout@v7
+          with:
+              fetch-depth: 0
+        - name: Setup pnpm
+          uses: pnpm/action-setup@v6
+        - name: Setup Node.js
+          uses: actions/setup-node@v7
+          with:
+              node-version: 24
+        - name: Cache pnpm modules
+          uses: actions/cache@v6
+          with:
+              path: ~/.pnpm-store
+              key: ${{ runner.os }}-${{ hashFiles('**/pnpm-lock.yaml') }}
+              restore-keys: |
+                  ${{ runner.os }}-
+        - name: Setup PNPM
+          uses: pnpm/action-setup@v6.1.1
+          with:
+              run_install: |
+                  - recursive: true
+                    args: [--frozen-lockfile, --strict-peer-dependencies, --ignore-scripts]
+        - name: Build
+          shell: bash
+          run: pnpm run build

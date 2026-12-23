@@ -1,9 +1,7 @@
-/* eslint-disable max-lines */
-
-import importPlugin from 'eslint-plugin-import';
+import comments from '@eslint-community/eslint-plugin-eslint-comments';
 import js from '@eslint/js';
 import stylistic from '@stylistic/eslint-plugin';
-import comments from '@eslint-community/eslint-plugin-eslint-comments';
+import importPlugin from 'eslint-plugin-import';
 import {defineConfig} from 'eslint/config';
 
 export default defineConfig([
@@ -444,11 +442,9 @@ export default defineConfig([
                     overrides: {
                         '[]': {empty: 'never', singleLine: {spacing: 'never'}},
                         '{}': {singleLine: {spacing: 'never'}},
+                        // Allow argument breaks independently of the surrounding parentheses.
                         '()': 'off',
                         '<>': 'off',
-                        // Limit parentheses checks to call and constructor arguments.
-                        CallExpression: {},
-                        NewExpression: {},
                         JSONArrayExpression: 'off',
                         JSONObjectExpression: 'off',
                         TSTupleType: 'off',
@@ -479,7 +475,7 @@ export default defineConfig([
                 'error',
                 'always',
                 {
-                    exceptions: ['-', '+', '\'', '#'],
+                    exceptions: ['-', '+', "'", '#'],
                     block: {
                         balanced: true,
                     },
@@ -542,5 +538,3 @@ export default defineConfig([
         },
     },
 ]);
-
-/* eslint-enable max-lines */
