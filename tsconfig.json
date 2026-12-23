@@ -2,13 +2,15 @@
     "$schema": "https://json.schemastore.org/tsconfig",
     "extends": "./typescript.json",
     "include": ["./src/**/*", "./types/**/*"],
+    "exclude": ["./eslint", "./oxfmt", "./oxlint", "./node_modules"],
     "compilerOptions": {
         "target": "ESNext",
         "lib": ["ESNext"],
+        "types": ["node"],
         "module": "NodeNext",
         "moduleResolution": "NodeNext",
-        "rootDir": "./src/eslint",
-        "outDir": "./eslint",
+        "rootDir": "./src",
+        "outDir": ".",
         "declaration": true
     }
 }

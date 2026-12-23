@@ -3,37 +3,47 @@
     "name": "@yotsubacy/config",
     "version": "2.4.3",
     "description": "config guide",
+    "keywords": [],
+    "homepage": "https://github.com/ycycwx/config#readme",
+    "bugs": {
+        "url": "https://github.com/ycycwx/config/issues"
+    },
+    "license": "MIT",
+    "author": "",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/ycycwx/config.git"
+    },
+    "files": [
+        "eslint",
+        "oxfmt",
+        "oxlint",
+        "typescript.json"
+    ],
     "type": "module",
+    "exports": {
+        "./eslint": "./eslint/index.js",
+        "./oxfmt": "./oxfmt/index.js",
+        "./oxlint": "./oxlint/index.js",
+        "./package.json": "./package.json",
+        "./typescript.json": "./typescript.json"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
     "scripts": {
         "build": "tsc",
-        "clean": "rm -rf eslint",
+        "clean": "rm -rf eslint oxfmt oxlint",
+        "test": "node --test test/*.test.mjs",
         "watch": "tsc -w",
-        "lint": "eslint --max-warnings=0 .",
+        "lint": "oxlint --deny-warnings",
+        "format": "oxfmt",
+        "format:check": "oxfmt --check",
         "prebuild": "pnpm run clean",
         "prepublishOnly": "pnpm run build",
         "prepare": "husky && pnpm run build",
         "semantic-release": "semantic-release"
     },
-    "files": [
-        "eslint",
-        "typescript.json"
-    ],
-    "exports": {
-        "./eslint": "./eslint/index.js",
-        "./package.json": "./package.json",
-        "./typescript.json": "./typescript.json"
-    },
-    "repository": {
-        "type": "git",
-        "url": "git+https://github.com/ycycwx/config.git"
-    },
-    "keywords": [],
-    "author": "",
-    "license": "MIT",
-    "bugs": {
-        "url": "https://github.com/ycycwx/config/issues"
-    },
-    "homepage": "https://github.com/ycycwx/config#readme",
     "dependencies": {
         "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
         "@eslint/js": "^9.39.5",
@@ -43,25 +53,39 @@
         "eslint-plugin-import": "^2.32.0",
         "eslint-plugin-react": "^7.37.5",
         "eslint-plugin-react-hooks": "^7.1.1",
-        "globals": "^17.15.0",
-        "typescript-eslint": "^8.76.0"
+        "globals": "^17.15.1",
+        "typescript-eslint": "^8.77.0"
     },
     "devDependencies": {
         "@commitlint/cli": "21.3.0",
         "@commitlint/config-conventional": "21.3.0",
         "@semantic-release/changelog": "7.0.0",
         "@semantic-release/git": "11.0.1",
+        "@types/node": "^26.6.12",
         "eslint": "9.39.5",
         "husky": "9.1.7",
         "lint-staged": "17.7.1",
+        "oxfmt": "^0.84.0",
+        "oxlint": "^1.99.0",
         "semantic-release": "25.0.9",
+        "tsrs": "^7.1.0",
         "typescript": "6.0.3"
     },
     "peerDependencies": {
-        "eslint": "^9.22.0"
+        "eslint": "^9.22.0",
+        "oxfmt": ">=0.84.0",
+        "oxlint": ">=1.99.0"
     },
-    "packageManager": "pnpm@10.34.10",
-    "publishConfig": {
-        "access": "public"
-    }
+    "peerDependenciesMeta": {
+        "eslint": {
+            "optional": true
+        },
+        "oxfmt": {
+            "optional": true
+        },
+        "oxlint": {
+            "optional": true
+        }
+    },
+    "packageManager": "pnpm@12.30.1"
 }
