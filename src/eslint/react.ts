@@ -1,8 +1,8 @@
-import globals from 'globals';
+import importPlugin from 'eslint-plugin-import';
 import reactPlugin from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
-import importPlugin from 'eslint-plugin-import';
 import {defineConfig} from 'eslint/config';
+import globals from 'globals';
 
 export default defineConfig([
     reactHooks.configs.flat['recommended-latest'],
