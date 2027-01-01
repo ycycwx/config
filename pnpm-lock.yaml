@@ -220,7 +220,7 @@ importers:
         version: 9.39.5
       '@stylistic/eslint-plugin':
         specifier: ^6.1.1
-        version: 6.1.1(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(oxlint@1.99.0)
+        version: 6.1.2(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(oxlint@1.99.0)
       eslint-import-resolver-alias:
         specifier: ^1.1.2
         version: 1.1.2(eslint-plugin-import@2.32.0)
@@ -909,8 +909,8 @@ packages:
     resolution: {integrity: sha512-tlqY9xq5ukxTUZBmoOp+m61cqwQD5pHJtFY3Mn8CA8ps6yghLH/Hw8UPdqg4OLmFW3IFlcXnQNmo/dh8HzXYIQ==}
     engines: {node: '>=18'}
 
-  '@stylistic/eslint-plugin@6.1.1':
-    resolution: {integrity: sha512-PAMvigVKqKJyZs1swJiQzp4dQ9AmsUTdx79VnQ3MSymN6fuyVEeV1nCTy0pvCW5TZJ/5YZdmnrHxT5y/Wvba2A==}
+  '@stylistic/eslint-plugin@6.1.2':
+    resolution: {integrity: sha512-U3zYQc9E3MrVRhL9sl8xzR7qpde3qE6aD6kEPrIQy8nDtuLNUbZCyAqs3/I8RZkES4b91UCU+WPFUvJ5Zdr93A==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
     peerDependencies:
       eslint: ^9.0.0 || ^10.0.0
@@ -3801,7 +3801,7 @@ snapshots:
 
   '@sindresorhus/merge-streams@4.0.0': {}
 
-  '@stylistic/eslint-plugin@6.1.1(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(oxlint@1.99.0)':
+  '@stylistic/eslint-plugin@6.1.2(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(oxlint@1.99.0)':
     dependencies:
       '@typescript-eslint/types': 8.77.0
       '@typescript-eslint/visitor-keys': 8.77.0
